@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'movie_form_screen.dart';
 import '../models/movies.dart';
-import '../widgets/movie_tile.dart';
 
 
 class MovieListScreen extends StatefulWidget {
@@ -20,7 +19,7 @@ class _MovieListScreenState extends State<MovieListScreen> {
       id: 1,
       title: "Shrek", 
       year: 2011, 
-      type: , 
+      type: MovieType.film, 
       genre: "Animirani", 
       rating: 1, 
       watched: true, 
@@ -29,7 +28,7 @@ class _MovieListScreenState extends State<MovieListScreen> {
       id: 2,
       title: "Interstellar", 
       year: 2023, 
-      type: , 
+      type: MovieType.film, 
       genre: "Znanstvena fantastika", 
       rating: 10, 
       watched: true, 
@@ -38,7 +37,7 @@ class _MovieListScreenState extends State<MovieListScreen> {
       id: 3,
       title: "Breaking bad", 
       year: 2024, 
-      type: series, 
+      type: MovieType.series, 
       genre: "Akcija", 
       rating: 100, 
       watched: true, 
@@ -58,8 +57,8 @@ class _MovieListScreenState extends State<MovieListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final found = _titles
-      .where((title)=> title.toLowerCase().contains(_query.toLowerCase()))
+    final found = _movies
+      .where((movie)=> movie.title.toLowerCase().contains(_query.toLowerCase()))
       .toList();
 
     return Scaffold(
@@ -90,9 +89,11 @@ class _MovieListScreenState extends State<MovieListScreen> {
         Expanded(
           child: ListView(
             children: [
-              for (final title in found) ListTile(title: Text(title))
+              for (final movie in found) 
+                ListTile(title: Text(movie.title))
             ],
-          ))
+           )
+          )
         ],
       )
     );
